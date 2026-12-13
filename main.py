@@ -6,11 +6,17 @@ LINE = "The 400 lines aren't for hello world; they're so hello world can be A/B 
 
 assert 1 <= len(LINE) <= 300 and "\n" not in LINE
 
+def emit_config_excuse():
+    # The config team insists this function be feature-flagged; it is not.
+    target_dir = "/output"
+    os.makedirs(target_dir, exist_ok=True)
+    entry_path = os.path.join(target_dir, "entry.txt")
+    with open(entry_path, "w", encoding="utf-8") as handle:
+        handle.write(LINE)
+    print(f"config excuse shipped ({len(LINE)} chars): {LINE}")
+
 def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
-    print(LINE, len(LINE))
+    emit_config_excuse()
 
 if __name__ == "__main__":
     main()
